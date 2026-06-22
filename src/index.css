@@ -1,0 +1,84 @@
+:root {
+  --bg-color: #fcfcfd;
+  --text-main: #000000;
+  --text-muted: #666666;
+  --border-color: #e5e5e5;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-grid {
+  background-color: #fcfcfd;
+  background-image: radial-gradient(120% 80% at 50% -10%, #ffffff 0%, #fafafb 55%, #f6f7f9 100%);
+}
+
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: #e5e5e5; }
+.sidebar-scroll:hover::-webkit-scrollbar-thumb { background: #cccccc; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- home hero ---- */
+@keyframes barGrow { from { width: 0; } }
+@keyframes traceDraw { to { stroke-dashoffset: 0; } }
+@keyframes scanSweep {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  12%  { opacity: 0.55; }
+  88%  { opacity: 0.55; }
+  100% { transform: translateY(2100%); opacity: 0; }
+}
+.hero-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(37,99,235,0.35), rgba(37,99,235,0));
+}
+.animate-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px #2563EB;
+}
+
+.btn-outline:hover {
+  background-color: #2563EB;
+  color: #fff;
+  border-color: #2563EB;
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+#agent-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
